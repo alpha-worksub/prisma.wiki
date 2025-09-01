@@ -16,12 +16,10 @@
 - [Generating & Using Prisma Client](#generating--using-prisma-client)
 - [Seeding (Optional)](#seeding-optional)
 - [Development Workflow](#development-workflow)
-- [External Integration](#external-integration) <!-- leave as placeholder to fill later -->
 - [CI/CD Notes](#cicd-notes)
 - [Troubleshooting](#troubleshooting)
-- [Resources](#resources)
 
----
+- [Resources](#resources)
 
 ## Prerequisites
 - Node.js: `>=18.x`
@@ -288,10 +286,3 @@ Suggested sub-sections:
 * [[Prisma Client](https://www.prisma.io/docs/orm/prisma-client)](https://www.prisma.io/docs/orm/prisma-client)
 * [[Prisma Studio](https://www.prisma.io/docs/orm/tools/prisma-studio)](https://www.prisma.io/docs/orm/tools/prisma-studio)
 * [[Best Practices](https://www.prisma.io/docs/guides)](https://www.prisma.io/docs/guides)
-
-> **TODO:** Add links to internal docs and related wiki pages (e.g., “Architecture Overview”, “Database Conventions”).
->
-> </result>
-
-```
-```
