@@ -222,28 +222,6 @@ npx prisma db seed
 
 ---
 
-## External Integration
-
-<!--
-Leave this section for later. Populate with instructions for integrating Prisma with other tools/services.
-
-Suggested sub-sections:
-- With Next.js / Express / Fastify
-- With GraphQL (Nexus / Apollo)
-- With tRPC / REST layers
-- With ORMs/Tools (Drizzle note, Kysely adapter patterns)
-- With Authentication (NextAuth.js, Auth.js, custom JWT)
-- With Caching (Redis), Queues (BullMQ), and Background Jobs
-- With Observability (OpenTelemetry, Prisma Query Logging)
-- With Testing (Vitest/Jest + test DB or SQLite)
-- With Migrations in Monorepos (Nx/Turborepo)
-- With Serverless (Vercel/Netlify/Cloudflare Workers)
--->
-
-> **TODO:** Add links to your project’s integration guides once created.
-
----
-
 ## CI/CD Notes
 
 * Install dependencies
