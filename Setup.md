@@ -279,9 +279,6 @@ Suggested sub-sections:
 
 ---
 
-## External Integration
-This section covers how to integrate **Prisma** with common frameworks and tools.
-
 ### With Web Frameworks
 - **Next.js**: Create a singleton Prisma Client to avoid hot-reload issues.  
 - **Express / Fastify**: Attach Prisma Client to the request context for easy access.
