@@ -283,6 +283,35 @@ npx prisma db seed
 
 ---
 
+## External Integration 
+This section covers how to integrate **Prisma** with common frameworks and tools.
+
+### With Web Frameworks
+- **Next.js**: Create a singleton Prisma Client to avoid hot-reload issues.  
+- **Express / Fastify**: Attach Prisma Client to the request context for easy access.
+
+### With GraphQL
+- Use **Apollo Server** or **Nexus** with Prisma Client to resolve queries and mutations.  
+- Map GraphQL schema fields to Prisma model operations.
+
+### With tRPC / REST
+- Call Prisma Client methods directly inside routers or controllers.  
+- Handle errors with middleware or error boundaries.
+
+### With Authentication
+- Combine with **NextAuth.js** or custom JWT strategy.  
+- Store user sessions and roles in Prisma models.
+
+### With Observability
+- Enable Prisma query logging.  
+- Integrate with **OpenTelemetry** for tracing DB performance.
+
+### With Testing
+- Use **SQLite in-memory** or a dedicated test DB.  
+- Run migrations in CI before test execution.
+
+---
+
 ## Resources
 
 * [[Prisma Schema Reference](https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference)](https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference)
