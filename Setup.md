@@ -1,3 +1,4 @@
+
 # Setup
 
 > Template for a **Setup** Wiki page for `prisma/prisma`. Copy–paste and customize for your repository.
@@ -46,4 +47,251 @@ npx prisma migrate dev --name init
 
 # Generate the Prisma Client
 npx prisma generate
+````
 
+---
+
+## Installation
+
+Choose one:
+
+```bash
+# npm
+npm i -D prisma && npm i @prisma/client
+
+# yarn
+yarn add -D prisma && yarn add @prisma/client
+
+# pnpm
+pnpm add -D prisma && pnpm add @prisma/client
+```
+
+---
+
+## Project Initialization
+
+```bash
+npx prisma init
+```
+
+This creates:
+
+* `prisma/schema.prisma`
+* `.env` with `DATABASE_URL` placeholder
+
+> **TODO:** Link your project’s “Folder Structure” wiki page here if available: `[Folder Structure](../Folder-Structure)`.
+
+---
+
+## Database Configuration
+
+1. Create a database in your chosen engine.
+2. Set `DATABASE_URL` in `.env`:
+
+```env
+# Example: PostgreSQL
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DBNAME?schema=public"
+```
+
+3. (Optional) Add shadow DB for safe migrations in CI:
+
+```env
+SHADOW_DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/SHADOW_DB?schema=public"
+```
+
+> **Security:** Never commit `.env`. Use `.gitignore` and secrets in CI.
+
+---
+
+## Prisma Schema
+
+Edit `prisma/schema.prisma`:
+
+```prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // mysql | sqlite | sqlserver | mongodb
+  url      = env("DATABASE_URL")
+}
+
+// Example model
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+```
+
+> **TODO:** Add your domain models and relation notes here.
+
+---
+
+## Migrations
+
+Create and apply migrations in development:
+
+```bash
+npx prisma migrate dev --name init
+```
+
+Apply in staging/production:
+
+```bash
+# Run during deploy/CI
+npx prisma migrate deploy
+```
+
+View database:
+
+```bash
+npx prisma studio
+```
+
+---
+
+## Generating & Using Prisma Client
+
+Generate client (auto-runs on `postinstall` by default):
+
+```bash
+npx prisma generate
+```
+
+Use in code:
+
+```ts
+// src/db.ts
+import { PrismaClient } from '@prisma/client'
+export const prisma = new PrismaClient()
+```
+
+```ts
+// example usage
+import { prisma } from './db'
+const users = await prisma.user.findMany()
+```
+
+---
+
+## Seeding (Optional)
+
+Configure a seed script in `package.json`:
+
+```json
+{
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "scripts": {
+    "seed": "prisma db seed"
+  }
+}
+```
+
+`prisma/seed.ts`:
+
+```ts
+import { PrismaClient } from '@prisma/client'
+const prisma = new PrismaClient()
+
+async function main() {
+  await prisma.user.create({ data: { email: 'admin@example.com' } })
+}
+
+main().finally(async () => await prisma.$disconnect())
+```
+
+Run:
+
+```bash
+npx prisma db seed
+```
+
+---
+
+## Development Workflow
+
+* Edit `schema.prisma`
+* `npx prisma migrate dev --name <change>`
+* `npx prisma generate`
+* Use `npx prisma studio` to inspect data
+* Keep `.env` out of VCS; sync env with teammates via secrets manager
+
+> **TODO:** Link to your team’s coding standards or migration policy.
+
+---
+
+## External Integration
+
+<!--
+Leave this section for later. Populate with instructions for integrating Prisma with other tools/services.
+
+Suggested sub-sections:
+- With Next.js / Express / Fastify
+- With GraphQL (Nexus / Apollo)
+- With tRPC / REST layers
+- With ORMs/Tools (Drizzle note, Kysely adapter patterns)
+- With Authentication (NextAuth.js, Auth.js, custom JWT)
+- With Caching (Redis), Queues (BullMQ), and Background Jobs
+- With Observability (OpenTelemetry, Prisma Query Logging)
+- With Testing (Vitest/Jest + test DB or SQLite)
+- With Migrations in Monorepos (Nx/Turborepo)
+- With Serverless (Vercel/Netlify/Cloudflare Workers)
+-->
+
+> **TODO:** Add links to your project’s integration guides once created.
+
+---
+
+## CI/CD Notes
+
+* Install dependencies
+* Ensure `DATABASE_URL` (and `SHADOW_DATABASE_URL` if needed) set in CI secrets
+* Run:
+
+  ```bash
+  npx prisma generate
+  npx prisma migrate deploy
+  ```
+* (Optional) Run seeds only in non-production:
+
+  ```bash
+  if [ "$ENV" != "prod" ]; then npx prisma db seed; fi
+  ```
+
+> **TODO:** Add your pipeline YAML snippet (GitHub Actions/GitLab CI/etc.).
+
+---
+
+## Troubleshooting
+
+* **`P1001: Can’t reach database`**
+  Check `DATABASE_URL`, network rules, and SSL params.
+* **Migration conflicts**
+  Rebase pending branches, run `prisma migrate dev` locally, avoid editing history in shared envs.
+* **Client not updated**
+  Run `npx prisma generate` after schema changes.
+* **Long-running queries**
+  Enable query logs and review indexes.
+
+> **TODO:** Add project-specific known issues.
+
+---
+
+## Resources
+
+* [[Prisma Schema Reference](https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference)](https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference)
+* [[Migrate](https://www.prisma.io/docs/orm/migrate)](https://www.prisma.io/docs/orm/migrate)
+* [[Prisma Client](https://www.prisma.io/docs/orm/prisma-client)](https://www.prisma.io/docs/orm/prisma-client)
+* [[Prisma Studio](https://www.prisma.io/docs/orm/tools/prisma-studio)](https://www.prisma.io/docs/orm/tools/prisma-studio)
+* [[Best Practices](https://www.prisma.io/docs/guides)](https://www.prisma.io/docs/guides)
+
+> **TODO:** Add links to internal docs and related wiki pages (e.g., “Architecture Overview”, “Database Conventions”).
+>
+> </result>
+
+```
+```
